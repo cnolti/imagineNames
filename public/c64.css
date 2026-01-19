@@ -1,0 +1,158 @@
+:root {
+  --c64-blue: #4040e0;
+  --c64-light-blue: #a0a0ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--c64-blue);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.c64-screen {
+  width: 100%;
+  max-width: 640px;
+  min-height: 400px;
+  background: var(--c64-blue);
+  border: 24px solid var(--c64-light-blue);
+  padding: 20px;
+  font-family: "Courier New", monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--c64-light-blue);
+  text-transform: uppercase;
+}
+
+.c64-screen.hidden {
+  display: none;
+}
+
+.cursor {
+  display: inline-block;
+  width: 1ch;
+  height: 1.2em;
+  background: var(--c64-light-blue);
+  animation: blink 0.5s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Footer Links */
+.footer-links {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.back-link {
+  color: var(--c64-light-blue);
+  text-decoration: none;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.back-link.hidden {
+  display: none;
+}
+
+/* Emulator Container */
+.emulator-container {
+  width: 100%;
+  max-width: 640px;
+}
+
+.emulator-container.hidden {
+  display: none;
+}
+
+#game {
+  width: 100%;
+  height: 480px;
+  border: 24px solid var(--c64-light-blue);
+  background: #000;
+}
+
+/* Spiele-Menu */
+.game-menu {
+  margin: 10px 0;
+}
+
+.game-menu-item {
+  cursor: pointer;
+  padding: 2px 0;
+  transition: background-color 0.1s;
+}
+
+.game-menu-item:hover {
+  background: rgba(160, 160, 255, 0.2);
+}
+
+.game-menu-item.selected {
+  background: var(--c64-light-blue);
+  color: var(--c64-blue);
+}
+
+.game-menu-item::before {
+  content: "  ";
+}
+
+.game-menu-item.selected::before {
+  content: "> ";
+}
+
+.game-name {
+  font-weight: bold;
+}
+
+.game-description {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--c64-light-blue);
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Legacy Menu (fuer Kompatibilitaet) */
+.c64-menu {
+  margin-top: 20px;
+  border-top: 2px solid var(--c64-light-blue);
+  padding-top: 20px;
+}
+
+.c64-menu.hidden {
+  display: none;
+}
+
+.game-list {
+  list-style: none;
+}
+
+.game-list li {
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.game-list li:hover {
+  text-decoration: underline;
+}
+
+.game-list li::before {
+  content: "> ";
+}

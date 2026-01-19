@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COMMODORE 64</title>
+  <link rel="stylesheet" href="c64.css">
+</head>
+<body>
+  <div class="c64-screen">
+    <div class="c64-content" id="c64-content">
+      <!-- Boot-Text wird von JS eingefuegt -->
+    </div>
+  </div>
+
+  <!-- Emulator Container (versteckt bis Spiel geladen) -->
+  <div id="emulator-container" class="emulator-container hidden">
+    <div id="game"></div>
+  </div>
+
+  <div class="footer-links">
+    <a href="index.html" class="back-link">[BACK TO APP]</a>
+    <a href="#" id="exit-game-link" class="back-link hidden">[EXIT GAME]</a>
+  </div>
+
+  <script src="c64.js"></script>
+</body>
+</html>

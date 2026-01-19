@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>imgineNames</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header: Keywords + Controls -->
+    <div class="header-row">
+      <a href="c64.html" class="c64-logo-link" title="C64 Mode">
+        <svg class="c64-logo" viewBox="-89 -127 772 762" aria-label="C64 Easter Egg">
+          <path d="M288.61 0C129.27 0 0 113.817 0 254.113 0 394.41 129.269 508.076 288.61 508.076c30.644 0 60.218-4.284 87.921-12.072V369.249c-23.923 12.247-51.92 19.315-81.922 19.315-87.681 0-158.701-60.19-158.701-134.45 0-74.26 71.02-134.451 158.701-134.451 30.003 0 57.999 7.068 81.922 19.315V12.072C348.828 4.275 319.254 0 288.611 0z" fill="currentColor"/>
+          <path d="M497.89 245.626H379.077v-88.154h214.952z" fill="currentColor"/>
+          <path d="M497.89 263.49H379.077v88.155h214.952z" fill="currentColor"/>
+        </svg>
+      </a>
+      <div class="keywords-area">
+        <button id="keywords-toggle" class="keywords-toggle" title="Keywords ein-/ausklappen">[K]</button>
+        <span class="keywords-label">Keywords (<span id="keywords-count">0</span>)</span>
+        <div id="keywords-expanded" class="keywords-expanded collapsed">
+          <div id="keywords-list" class="keywords-list"></div>
+          <input type="text" id="keyword-input" placeholder="+ hinzufuegen">
+        </div>
+      </div>
+      <button id="prompt-toggle" class="prompt-toggle" title="Prompt bearbeiten">[P]</button>
+      <div class="controls">
+        <button id="pause-btn">[PAUSE]</button>
+        <span id="status-indicator">READY</span>
+      </div>
+      <div class="token-display" id="token-display" title="Token Usage">
+        <span class="token-label">Tokens:</span>
+        <span class="token-count" id="token-count">0</span>
+      </div>
+    </div>
+
+    <!-- Custom Prompt Section -->
+    <div id="prompt-section" class="prompt-section collapsed">
+      <div class="prompt-header">
+        <span>Kontext & Anweisungen</span>
+        <button id="prompt-save-btn">[SPEICHERN]</button>
+      </div>
+      <textarea id="custom-prompt" class="custom-prompt" placeholder="Kontext und Anweisungen fuer die Namensgenerierung..."></textarea>
+    </div>
+
+    <!-- Direction Modal -->
+    <div id="direction-modal" class="modal hidden">
+      <div class="modal-content">
+        <p id="direction-text"></p>
+        <div class="modal-actions">
+          <button id="accept-direction-btn">[JA]</button>
+          <button id="reject-direction-btn">[NEIN]</button>
+          <button id="continue-btn">[WEITER]</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Card Area -->
+    <div class="card-area">
+      <div id="name-card" class="name-card-center">
+        <div class="name-card-loading" id="loading-indicator">
+          <span class="spinner"></span>
+          <span>Generiere Namen...</span>
+        </div>
+        <div class="name-card-content" id="current-name-content" style="display: none;">
+          <div class="name-display" id="current-name"></div>
+          <div class="name-reasoning" id="current-reasoning"></div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button id="reject-btn" class="action-btn reject-btn" title="Verwerfen (Pfeil links)">
+          <span class="arrow">&#8592;</span>
+          <span class="label">NEIN</span>
+        </button>
+        <button id="accept-btn" class="action-btn accept-btn" title="Merken (Pfeil rechts)">
+          <span class="arrow">&#8594;</span>
+          <span class="label">MERKEN</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-area">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <span class="progress-text" id="progress-text">0 bewertet</span>
+    </div>
+
+    <!-- Bottom Lists -->
+    <div class="lists-area">
+      <div class="list-section gemerkt-section">
+        <div class="section-title">GEMERKT (<span id="gemerkt-count">0</span>)</div>
+        <div id="gemerkt-list" class="list-content">
+          <p class="placeholder">-</p>
+        </div>
+      </div>
+      <div class="list-section favoriten-section">
+        <div class="section-title">FAVORITEN (<span id="favoriten-count">0</span>)</div>
+        <div id="favorites-list" class="list-content">
+          <p class="placeholder">-</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Research Section -->
+    <div id="research-section" class="research-section hidden">
+      <div class="section-title">RECHERCHE</div>
+      <div id="research-results" class="research-results"></div>
+    </div>
+
+    <!-- Keyboard Legend -->
+    <div class="keyboard-legend">
+      <span><kbd>&#8592;</kbd> NEIN</span>
+      <span><kbd>&#8594;</kbd> MERKEN</span>
+      <span><kbd>&#8593;&#8595;</kbd> LISTE</span>
+      <span><kbd>Enter</kbd> FAVORIT</span>
+      <span><kbd>Backspace</kbd> ENTFERNEN</span>
+      <span><kbd>Ctrl+Z</kbd> UNDO</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
